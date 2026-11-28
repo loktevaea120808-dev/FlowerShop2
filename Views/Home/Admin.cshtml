@@ -1,0 +1,238 @@
+﻿@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="admin-page">
+    <h1 class="admin-title">⚙️ Панель администратора</h1>
+
+    <!-- СТАТИСТИКА -->
+    <div class="admin-stats">
+        <div class="stat-card">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Товаров</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Пользователей</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Заказов</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">0 ₽</div>
+            <div class="stat-label">Выручка</div>
+        </div>
+    </div>
+
+    <!-- УПРАВЛЕНИЕ ТОВАРАМИ -->
+    <div class="admin-section">
+        <h2 class="section-title">Управление товарами</h2>
+
+        <!-- Форма добавления товара -->
+        <!-- Форма добавления товара -->
+        <div class="add-product-form">
+            <div class="form-row">
+                <div class="form-field">
+                    <label>Название</label>
+                    <input type="text" class="form-input" placeholder="Например: Красная роза">
+                </div>
+                <div class="form-field">
+                    <label>Тип товара</label>
+                    <select class="form-input">
+                        <option value="">-- Выберите тип --</option>
+                        <option value="flower">Цветок</option>
+                        <option value="bouquet">Готовый букет</option>
+                        <option value="constructor">Элемент конструктора</option>
+                        <option value="packaging">Упаковка</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label>Описание</label>
+                    <input type="text" class="form-input" placeholder="Краткое описание товара">
+                </div>
+                <div class="form-field">
+                    <label>Описание состава</label>
+                    <input type="text" class="form-input" placeholder="Для букетов: из чего состоит">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label>Цена (₽)</label>
+                    <input type="number" class="form-input" placeholder="0">
+                </div>
+                <div class="form-field">
+                    <label>Количество цветов</label>
+                    <input type="number" class="form-input" placeholder="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label>Цвет</label>
+                    <select class="form-input">
+                        <option value="">-- Выберите цвет --</option>
+                        <option value="red">Красный</option>
+                        <option value="white">Белый</option>
+                        <option value="pink">Розовый</option>
+                        <option value="yellow">Жёлтый</option>
+                        <option value="mixed">Смешанный</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label>Страна</label>
+                    <select class="form-input">
+                        <option value="">-- Выберите страну --</option>
+                        <option value="russia">Россия</option>
+                        <option value="ecuador">Эквадор</option>
+                        <option value="kenya">Кения</option>
+                        <option value="netherlands">Нидерланды</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label>Сезон</label>
+                    <select class="form-input">
+                        <option value="">-- Выберите сезон --</option>
+                        <option value="spring">Весна</option>
+                        <option value="summer">Лето</option>
+                        <option value="autumn">Осень</option>
+                        <option value="winter">Зима</option>
+                        <option value="all">Круглый год</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label>Единица измерения</label>
+                    <select class="form-input">
+                        <option value="">-- Выберите --</option>
+                        <option value="piece">Штука</option>
+                        <option value="bunch">Букет</option>
+                        <option value="meter">Метр</option>
+                        <option value="pack">Упаковка</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label>URL фото</label>
+                    <input type="text" class="form-input" placeholder="https://...">
+                </div>
+                <div class="form-field">
+                    <label>Статус</label>
+                    <select class="form-input">
+                        <option value="true">Активен</option>
+                        <option value="false">Неактивен (скрыт)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-add-product">Добавить товар</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ТАБЛИЦА ТОВАРОВ -->
+    <div class="admin-section">
+        <div class="table-wrapper">
+            <table class="admin-data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Тип</th>
+                        <th>Цена</th>
+                        <th>Активен</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Красная роза</td>
+                        <td>Цветок</td>
+                        <td>150 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Белая роза</td>
+                        <td>Цветок</td>
+                        <td>250 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Красная роза</td>
+                        <td>Цветок</td>
+                        <td>250 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Букет "Маме"</td>
+                        <td>Букет</td>
+                        <td>1950 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Яркий букет</td>
+                        <td>Букет</td>
+                        <td>1950 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Букет красивый</td>
+                        <td>Букет</td>
+                        <td>2150 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Роза</td>
+                        <td>Конструктор</td>
+                        <td>150 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Ветка</td>
+                        <td>Конструктор</td>
+                        <td>150 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Крафт</td>
+                        <td>Конструктор</td>
+                        <td>150 ₽</td>
+                        <td><span class="status-yes">Да</span></td>
+                        <td><button class="btn-delete">Удалить</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ССЫЛКИ НА ДРУГИЕ РАЗДЕЛЫ -->
+    <div class="admin-links">
+        <a href="/Home/AdminUsers" class="admin-link-btn">👥 Управление пользователями</a>
+    </div>
+</div>

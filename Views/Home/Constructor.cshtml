@@ -1,0 +1,192 @@
+﻿@{
+    ViewData["Title"] = "Конструктор букета";
+}
+
+<div class="catalog-header">
+    <h1>Конструктор букета</h1>
+    <p class="subtitle">Соберите свой уникальный букет из любимых цветов</p>
+</div>
+
+<div class="constructor-container">
+
+    <!-- ЛЕВАЯ КОЛОНКА: Элементы для сборки -->
+    <div class="constructor-left">
+        <h2>Элементы для сборки</h2>
+        <p class="constructor-subtitle">Добавьте элементы из списка</p>
+
+        <div class="elements-list">
+
+            <!-- Роза красная -->
+            <div class="element-card">
+                <div class="element-img">🌹</div>
+                <div class="element-info">
+                    <div class="element-name">Красная роза</div>
+                    <div class="element-price">250 ₽ / шт</div>
+                </div>
+                <button class="btn-add-element" onclick="addToBouquet('Красная роза', 250)">+ Добавить</button>
+            </div>
+
+            <!-- Пион -->
+            <div class="element-card">
+                <div class="element-img">🌺</div>
+                <div class="element-info">
+                    <div class="element-name">Пион</div>
+                    <div class="element-price">350 ₽ / шт</div>
+                </div>
+                <button class="btn-add-element" onclick="addToBouquet('Пион', 350)">+ Добавить</button>
+            </div>
+
+            <!-- Белый тюльпан -->
+            <div class="element-card">
+                <div class="element-img">🌷</div>
+                <div class="element-info">
+                    <div class="element-name">Белый тюльпан</div>
+                    <div class="element-price">120 ₽ / шт</div>
+                </div>
+                <button class="btn-add-element" onclick="addToBouquet('Белый тюльпан', 120)">+ Добавить</button>
+            </div>
+
+            <!-- Белая хризантема -->
+            <div class="element-card">
+                <div class="element-img">🌼</div>
+                <div class="element-info">
+                    <div class="element-name">Белая хризантема</div>
+                    <div class="element-price">150 ₽ / шт</div>
+                </div>
+                <button class="btn-add-element" onclick="addToBouquet('Белая хризантема', 150)">+ Добавить</button>
+            </div>
+
+            <!-- Крафт-бумага -->
+            <div class="element-card">
+                <div class="element-img">📦</div>
+                <div class="element-info">
+                    <div class="element-name">Крафт-бумага</div>
+                    <div class="element-price">100 ₽ / уп</div>
+                </div>
+                <button class="btn-add-element" onclick="addToBouquet('Крафт-бумага', 100)">+ Добавить</button>
+            </div>
+
+            <!-- Атласная лента -->
+            <div class="element-card">
+                <div class="element-img">🎀</div>
+                <div class="element-info">
+                    <div class="element-name">Атласная лента</div>
+                    <div class="element-price">50 ₽ / м</div>
+                </div>
+                <button class="btn-add-element" onclick="addToBouquet('Атласная лента', 50)">+ Добавить</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: Ваш букет -->
+    <div class="constructor-right">
+        <h2>Ваш букет</h2>
+        <p class="constructor-subtitle" id="bouquet-status">Добавьте элементы из списка слева</p>
+
+        <div class="bouquet-table-wrapper">
+            <table class="bouquet-table" id="bouquet-table">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="bouquet-body">
+                    <!-- Сюда будут добавляться элементы через JS -->
+                </tbody>
+            </table>
+
+            <div class="bouquet-empty" id="bouquet-empty">
+                <p>🌸 Ваш букет пока пуст</p>
+            </div>
+        </div>
+
+        <div class="bouquet-total">
+            <div class="total-row">
+                <span>Итого:</span>
+                <span class="total-price" id="total-price">0 ₽</span>
+            </div>
+            <p class="total-hint">Примерная стоимость сборки</p>
+        </div>
+
+        @if (Context.Session.GetString("UserLogin") != null)
+        {
+            <div class="bouquet-actions">
+                <a href="/Home/Cart" class="btn-checkout-action">Оформить букет</a>
+            </div>
+        }
+        else
+        {
+            <div class="bouquet-actions">
+                <a href="/Home/Login" class="btn-login-action">Войти для оформления</a>
+                <a href="/Home/Register" class="btn-register-action">Регистрация</a>
+            </div>
+            <p class="checkout-hint">Для оформления заказа необходимо войти в аккаунт</p>
+        }
+    </div>
+
+</div>
+
+<script>
+    // Хранилище элементов букета
+    let bouquetItems = [];
+
+    function addToBouquet(name, price) {
+        const existing = bouquetItems.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            bouquetItems.push({ name: name, price: price, quantity: 1 });
+        }
+
+        renderBouquet();
+    }
+
+    function removeFromBouquet(index) {
+        bouquetItems.splice(index, 1);
+        renderBouquet();
+    }
+
+    function renderBouquet() {
+        const tbody = document.getElementById('bouquet-body');
+        const emptyMsg = document.getElementById('bouquet-empty');
+        const table = document.getElementById('bouquet-table');
+        const status = document.getElementById('bouquet-status');
+        const totalPriceEl = document.getElementById('total-price');
+
+        tbody.innerHTML = '';
+        let total = 0;
+
+        if (bouquetItems.length === 0) {
+            emptyMsg.style.display = 'block';
+            table.style.display = 'none';
+            status.textContent = 'Добавьте элементы из списка слева';
+        } else {
+            emptyMsg.style.display = 'none';
+            table.style.display = 'table';
+            status.textContent = `Элементов: ${bouquetItems.length}`;
+
+            bouquetItems.forEach((item, index) => {
+                const sum = item.price * item.quantity;
+                total += sum;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.price} ₽</td>
+                    <td>${item.quantity} шт</td>
+                    <td>${sum} ₽</td>
+                    <td><button class="btn-remove" onclick="removeFromBouquet(${index})">✕</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        totalPriceEl.textContent = total + ' ₽';
+    }
+</script>

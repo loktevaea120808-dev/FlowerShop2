@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Заказ №" + ViewBag.OrderId;
+}
+
+<div class="order-details-page">
+    <h1 class="order-title">Заказ №@ViewBag.OrderId</h1>
+
+    <div class="order-content">
+        <!-- ЛЕВАЯ КОЛОНКА: Состав заказа -->
+        <div class="order-left">
+            <table class="order-composition-table">
+                <thead>
+                    <tr>
+                        <th>Состав</th>
+                        <th>Конструктор</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3" class="bouquet-name">Букет Для мамы</td>
+                        <td>Роза красная <span class="qty">5шт</span></td>
+                    </tr>
+                    <tr>
+                        <td>Роза белая <span class="qty">6 шт</span></td>
+                    </tr>
+                    <tr>
+                        <td>Лента беж <span class="qty">1шт</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Информация о заказе -->
+        <div class="order-right">
+            <div class="order-info-card">
+                <div class="info-row">
+                    <strong>Способ получения:</strong> <span>Доставка</span>
+                </div>
+                <div class="info-row">
+                    <strong>Адрес:</strong> <span>ул. Веселая д.13 кв.5</span>
+                </div>
+                <div class="info-row">
+                    <strong>Дата/время:</strong> <span>12.10.26/12:00-13:00</span>
+                </div>
+                <div class="info-row">
+                    <strong>Номер клиента:</strong> <span>+7 966 554 34 45</span>
+                </div>
+                <div class="info-row">
+                    <strong>Комментарий:</strong> <span>Домофон не работает, позвоните по номеру телефона</span>
+                </div>
+            </div>
+
+            <div class="order-status-card">
+                <div class="status-row">
+                    <strong>Статус:</strong>
+                    <select class="status-select">
+                        <option value="created">СОЗДАН</option>
+                        <option value="processing">В ОБРАБОТКЕ</option>
+                        <option value="assembly">В СБОРКЕ</option>
+                        <option value="delivery">В ДОСТАВКЕ</option>
+                        <option value="received" selected>ПОЛУЧЕН</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-actions">
+        <a href="/Home/ManagerPanel" class="admin-link-btn">← Вернуться к заказам</a>
+        <button class="btn-save-status">Сохранить статус</button>
+    </div>
+</div>

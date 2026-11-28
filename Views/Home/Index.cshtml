@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Каталог букетов";
+}
+
+<div class="catalog-header">
+    <h1>Наш каталог</h1>
+    <p class="subtitle">Готовые букеты от наших флористов. Или соберите свой уникальный букет в конструкторе!</p>
+</div>
+
+<div class="products-grid">
+
+    <!-- Букет 1 -->
+    <div class="product-card">
+        <div class="product-img-placeholder">💐</div>
+        <div class="product-info">
+            <span class="product-badge">Готовый букет</span>
+            <h3 class="product-title">Букет "Красное сердце"</h3>
+            <p class="product-desc">15 алых роз с зеленью. Идеально для романтичного свидания.</p>
+            <div class="product-footer">
+                <span class="price">3 500 ₽</span>
+            </div>
+            @if (Context.Session.GetString("UserLogin") != null)
+            {
+                <a href="/Home/Cart" class="btn-add" onclick="event.stopPropagation();">В корзину</a>
+            }
+            else
+            {
+                <a href="/Home/Login" class="btn-login-required" onclick="event.stopPropagation();">Войдите для покупки</a>
+            }
+        </div>
+    </div>
+
+    <!-- Букет 2 -->
+    <div class="product-card">
+        <div class="product-img-placeholder">🌷</div>
+        <div class="product-info">
+            <span class="product-badge">Готовый букет</span>
+            <h3 class="product-title">Яркий букет</h3>
+            <p class="product-desc">Сочный букет из разноцветных тюльпанов и хризантем.</p>
+            <div class="product-footer">
+                <span class="price">2 160 ₽</span>
+            </div>
+            @if (Context.Session.GetString("UserLogin") != null)
+            {
+                <a href="/Home/Cart" class="btn-add" onclick="event.stopPropagation();">В корзину</a>
+            }
+            else
+            {
+                <a href="/Home/Login" class="btn-login-required" onclick="event.stopPropagation();">Войдите для покупки</a>
+            }
+        </div>
+    </div>
+
+    <!-- Букет 3 -->
+    <div class="product-card">
+        <div class="product-img-placeholder">🌸</div>
+        <div class="product-info">
+            <span class="product-badge">Готовый букет</span>
+            <h3 class="product-title">Букет для мамы</h3>
+            <p class="product-desc">Нежный букет из белых и розовых роз с эвкалиптом.</p>
+            <div class="product-footer">
+                <span class="price">1 950 ₽</span>
+            </div>
+            @if (Context.Session.GetString("UserLogin") != null)
+            {
+                <a href="/Home/Cart" class="btn-add" onclick="event.stopPropagation();">В корзину</a>
+            }
+            else
+            {
+                <a href="/Home/Login" class="btn-login-required" onclick="event.stopPropagation();">Войдите для покупки</a>
+            }
+        </div>
+    </div>
+
+    <!-- Букет 4 -->
+    <div class="product-card">
+        <div class="product-img-placeholder">🌹</div>
+        <div class="product-info">
+            <span class="product-badge">Готовый букет</span>
+            <h3 class="product-title">Букет красных роз</h3>
+            <p class="product-desc">Классический букет из 25 красных роз. Вечная классика.</p>
+            <div class="product-footer">
+                <span class="price">4 500 ₽</span>
+            </div>
+            @if (Context.Session.GetString("UserLogin") != null)
+            {
+                <a href="/Home/Cart" class="btn-add" onclick="event.stopPropagation();">В корзину</a>
+            }
+            else
+            {
+                <a href="/Home/Login" class="btn-login-required" onclick="event.stopPropagation();">Войдите для покупки</a>
+            }
+        </div>
+    </div>
+
+</div>
+
+<!-- Блок с призывом перейти в конструктор -->
+<div style="text-align: center; margin-top: 60px; padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+    <h2 style="color: var(--primary-dark); margin-bottom: 15px;">Хотите уникальный букет?</h2>
+    <p style="color: #777; margin-bottom: 25px; font-size: 1.1rem;">Соберите свой букет из любимых цветов в нашем конструкторе</p>
+    <a href="/Home/Constructor" class="btn-add" style="display: inline-block; padding: 14px 30px; font-size: 1rem; border-radius: 25px;">Перейти в конструктор</a>
+</div>

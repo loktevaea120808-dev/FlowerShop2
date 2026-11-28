@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Пион красный";
+}
+
+<div class="product-details-container">
+    <!-- Левая колонка: фото -->
+    <div class="product-details-image">
+        <div class="product-img-placeholder-large">🌺</div>
+    </div>
+
+    <!-- Правая колонка: информация -->
+    <div class="product-details-info">
+        <span class="product-badge">Цветок</span>
+        <h1 class="product-details-title">Пион красный</h1>
+
+        <div class="product-details-price">350 ₽</div>
+
+        <div class="product-details-description">
+            <h3>Описание</h3>
+            <p>Пион красный (Красный, Нидерланды, Май). Свежий пион.</p>
+        </div>
+
+        <!-- Характеристики из БД -->
+        <div class="product-details-specs">
+            <h3>Характеристики</h3>
+            <table class="specs-table">
+                <tr>
+                    <td>Тип товара:</td>
+                    <td><strong>Цветок</strong></td>
+                </tr>
+                <tr>
+                    <td>Цвет:</td>
+                    <td><strong>Красный</strong></td>
+                </tr>
+                <tr>
+                    <td>Страна:</td>
+                    <td><strong>Нидерланды</strong></td>
+                </tr>
+                <tr>
+                    <td>Сезон:</td>
+                    <td><strong>Май</strong></td>
+                </tr>
+                <tr>
+                    <td>Единица измерения:</td>
+                    <td><strong>шт</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="product-details-actions">
+            <a href="/Home/Login" class="btn-add-to-cart">Войдите для покупки</a>
+            <a href="/" class="btn-back">← Вернуться в каталог</a>
+        </div>
+    </div>
+</div>

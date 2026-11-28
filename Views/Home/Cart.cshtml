@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Корзина";
+}
+
+<div class="catalog-header">
+    <h1>Ваша корзина</h1>
+    <p class="subtitle">Здесь будут отображаться выбранные вами товары</p>
+</div>
+
+@if (Context.Session.GetString("UserLogin") != null)
+{
+    <!-- КОРЗИНА ДЛЯ АВТОРИЗОВАННОГО ПОЛЬЗОВАТЕЛЯ -->
+    <div class="cart-container">
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="cart-product-info">
+                                <span class="cart-product-emoji">💐</span>
+                                <div>
+                                    <div class="cart-product-name">Букет "Красное сердце"</div>
+                                    <div class="cart-product-type">Готовый букет</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>3 500 ₽</td>
+                        <td>
+                            <div class="quantity-control">
+                                <button class="btn-quantity">-</button>
+                                <span class="quantity-value">1</span>
+                                <button class="btn-quantity">+</button>
+                            </div>
+                        </td>
+                        <td class="cart-sum">3 500 ₽</td>
+                        <td><button class="btn-remove-cart">✕</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-summary">
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>Итого:</span>
+                    <span class="total-price">3 500 ₽</span>
+                </div>
+                <p class="total-hint">Примерная стоимость с учётом сборки</p>
+            </div>
+
+            <div class="cart-actions">
+                <a href="/" class="btn-back-catalog">← Перейти в каталог</a>
+                <a href="/Home/Orders" class="btn-checkout">Оформить заказ</a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- СООБЩЕНИЕ ДЛЯ ГОСТЯ -->
+    <div class="auth-required">
+        <div class="auth-required-icon">🛒</div>
+        <h2>Чтобы посмотреть корзину, войдите в аккаунт</h2>
+        <p class="auth-required-text">
+            Корзина сохраняется для каждого пользователя отдельно.<br>
+            Войдите или зарегистрируйтесь, чтобы добавлять товары и оформлять заказы.
+        </p>
+        <div class="auth-required-buttons">
+            <a href="/Home/Login" class="btn-primary">Войти</a>
+            <a href="/Home/Register" class="btn-secondary">Регистрация</a>
+        </div>
+    </div>
+}
+
+ 

@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Мои заказы";
+}
+
+<div class="catalog-header">
+    <h1>Мои заказы</h1>
+    <p class="subtitle">Здесь будет отображаться история ваших покупок</p>
+</div>
+
+@if (Context.Session.GetString("UserLogin") != null)
+{
+    <!-- ИСТОРИЯ ЗАКАЗОВ ДЛЯ АВТОРИЗОВАННОГО ПОЛЬЗОВАТЕЛЯ -->
+    <div class="orders-empty">
+        <div class="orders-empty-icon">📦</div>
+        <h2>У вас пока нет заказов</h2>
+        <p class="orders-empty-text">
+            Оформите свой первый букет, и он появится здесь.<br>
+            Вы сможете отслеживать статус доставки и историю покупок.
+        </p>
+        <a href="/" class="btn-go-catalog">Перейти в каталог 🌸</a>
+    </div>
+}
+else
+{
+    <!-- СООБЩЕНИЕ ДЛЯ ГОСТЯ -->
+    <div class="auth-required">
+        <div class="auth-required-icon">📦</div>
+        <h2>Чтобы увидеть историю заказов, войдите в аккаунт</h2>
+        <p class="auth-required-text">
+            После входа вы сможете отслеживать статусы ваших заказов,<br>
+            просматривать историю покупок и оформлять повторные заказы.
+        </p>
+        <div class="auth-required-buttons">
+            <a href="/Home/Login" class="btn-primary">Войти</a>
+            <a href="/Home/Register" class="btn-secondary">Регистрация</a>
+        </div>
+    </div>
+}
